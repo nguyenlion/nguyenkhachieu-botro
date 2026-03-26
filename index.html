@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Mini</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2 id="formTitle">🎵 Thêm bài hát</h2>
+
+        <div class="form">
+            <div>
+                <input type="text" id="title" placeholder="Tên bài hát">
+                <p class="error hidden" id="error-title">Không được để trống</p>
+            </div>
+            <div>
+                <input type="text" id="artist" placeholder="Ca sĩ">
+                <p class="error hidden" id="error-artist">Không được để trống</p>
+            </div>
+            <div>
+                <button onclick="handleSubmit()" id="submitBtn">Thêm</button>
+            </div>
+
+        </div>
+
+        <input type="text" id="search" placeholder="🔍 Tìm theo tên bài hát..." oninput="searchSong()">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên bài hát</th>
+                    <th>Ca sĩ</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="songTable"></tbody>
+        </table>
+
+    </div>
+    <div class="overlay hidden" id = "del-box">
+        <div class="del-container">
+            <p class="text">
+                Bạn có muốn xóa không ?
+            </p>
+            <div class="action-btn">
+                <button id = "confirmDel">YES</button>
+                <button id = "refuseDel">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <div id = "toastBox"></div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
